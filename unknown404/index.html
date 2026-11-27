@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>UNKNOWN404 | NETVERSE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    color: #ff3333;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.status {
+    color: #ff3333;
+    font-size: 12px;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px 60px;
+}
+
+.number {
+    font-size: clamp(75px, 15vw, 130px);
+    color: #ff3333;
+    font-weight: bold;
+    text-shadow: 0 0 35px #ff000055;
+}
+
+.hero h2 {
+    letter-spacing: 5px;
+    margin-top: 10px;
+}
+
+.hero p {
+    color: #777;
+    margin-top: 15px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+}
+
+.message {
+    background: #111;
+    border: 1px solid #333;
+    border-left: 3px solid #ff3333;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+}
+
+.message h3 {
+    color: #ff3333;
+    margin-bottom: 15px;
+}
+
+.message p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.secret {
+    text-align: center;
+    padding: 30px;
+    margin: 30px 0;
+    background: #111;
+    border: 1px dashed #ff3333;
+}
+
+.secret button {
+    background: #ff3333;
+    border: none;
+    padding: 13px 25px;
+    color: white;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#secretText {
+    display: none;
+    margin-top: 20px;
+    color: #ff5555;
+}
+
+.home {
+    display: block;
+    text-align: center;
+    margin: 40px;
+    color: #ff4444;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    border-top: 1px solid #333;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">UNKNOWN404</div>
+    <div class="status">● UNKNOWN SIGNAL</div>
+</header>
+
+<section class="hero">
+
+    <div class="number">404</div>
+
+    <h2>UNKNOWN PAGE</h2>
+
+    <p>Not everything on the internet can be explained.</p>
+
+</section>
+
+<div class="container">
+
+    <div class="message">
+        <h3>RECOVERED FILE #001</h3>
+        <p>
+            A strange message was discovered inside the
+            fictional NETVERSE archive.
+        </p>
+    </div>
+
+    <div class="message">
+        <h3>LAST TRANSMISSION</h3>
+        <p>
+            "The answer isn't in the search engine.
+            Look where the forgotten pages sleep."
+        </p>
+    </div>
+
+    <div class="secret">
+
+        <h3>CLASSIFIED MESSAGE</h3>
+
+        <p>Something is waiting to be discovered.</p>
+
+        <button onclick="reveal()">REVEAL MESSAGE</button>
+
+        <div id="secretText">
+            SYSTEM MESSAGE: RETURN TO LOSTPAGE.<br>
+            ARCHIVE 003 CONTAINS THE NEXT CLUE.
+        </div>
+
+    </div>
+
+</div>
+
+<a class="home" href="../">← RETURN TO NETVERSE</a>
+
+<footer>
+    UNKNOWN404 © 2026<br><br>
+    Fictional mystery project • Built by UNKNOWN 
+</footer>
+
+<script>
+function reveal() {
+    document.getElementById("secretText").style.display = "block";
+}
+</script>
+
+</body>
+</html>
