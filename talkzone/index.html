@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TALKZONE | NETVERSE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b12;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #263044;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #a78bfa;
+    letter-spacing: 3px;
+}
+
+.status {
+    color: #a78bfa;
+    font-size: 12px;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 20px 35px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 65px);
+    color: #a78bfa;
+    letter-spacing: 4px;
+}
+
+.hero p {
+    color: #8995a8;
+    margin-top: 12px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 20px;
+}
+
+.postbox {
+    background: #111827;
+    padding: 20px;
+    border: 1px solid #29364d;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+textarea {
+    width: 100%;
+    height: 90px;
+    resize: none;
+    background: #080b12;
+    color: white;
+    padding: 12px;
+    border: 1px solid #29364d;
+    border-radius: 7px;
+    outline: none;
+}
+
+button {
+    margin-top: 12px;
+    padding: 12px 22px;
+    background: #a78bfa;
+    color: #080b12;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.post {
+    background: #111827;
+    border: 1px solid #29364d;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.username {
+    color: #a78bfa;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.message {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.like {
+    color: #a78bfa;
+    cursor: pointer;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+.home {
+    display: block;
+    text-align: center;
+    margin: 35px;
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #657185;
+    border-top: 1px solid #263044;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TALKZONE</div>
+    <div class="status">● COMMUNITY ONLINE</div>
+</header>
+
+<section class="hero">
+    <h1>TALKZONE</h1>
+    <p>One network. Infinite conversations.</p>
+</section>
+
+<div class="container">
+
+    <div class="postbox">
+        <h3>Create a post</h3><br>
+        <textarea id="postText"
+        placeholder="What's happening in NETVERSE?"></textarea>
+
+        <button onclick="addPost()">PUBLISH POST</button>
+    </div>
+
+    <h3 style="margin-bottom:20px;">◈ COMMUNITY FEED</h3>
+
+    <div id="feed">
+
+        <div class="post">
+            <div class="username">@SYSTEM_USER</div>
+            <div class="message">
+                Welcome to TALKZONE. Something strange is happening
+                inside NETVERSE...
+            </div>
+            <span class="like" onclick="like(this)">♡ Like 0</span>
+        </div>
+
+        <div class="post">
+            <div class="username">@UNKNOWN_404</div>
+            <div class="message">
+                I found something in LOSTPAGE.
+                Has anyone else seen it?
+            </div>
+            <span class="like" onclick="like(this)">♡ Like 0</span>
+        </div>
+
+    </div>
+
+</div>
+
+<a class="home" href="../">← RETURN TO NETVERSE</a>
+
+<footer>
+    TALKZONE © 2026<br><br>
+    Fictional social network • Built by ARYAN
+</footer>
+
+<script>
+
+function addPost() {
+    let text = document.getElementById("postText").value.trim();
+
+    if (!text) {
+        alert("Write something first!");
+        return;
+    }
+
+    let post = document.createElement("div");
+    post.className = "post";
+
+    let username = document.createElement("div");
+    username.className = "username";
+    username.textContent = "@VISITOR";
+
+    let message = document.createElement("div");
+    message.className = "message";
+    message.textContent = text;
+
+    let likeButton = document.createElement("span");
+    likeButton.className = "like";
+    likeButton.textContent = "♡ Like 0";
+    likeButton.onclick = function() {
+        like(likeButton);
+    };
+
+    post.append(username, message, likeButton);
+
+    document.getElementById("feed").prepend(post);
+    document.getElementById("postText").value = "";
+}
+
+function like(element) {
+    let count = Number(element.textContent.match(/\d+/)[0]);
+    element.textContent = "♥ Like " + (count + 1);
+}
+
+</script>
+
+</body>
+</html>
