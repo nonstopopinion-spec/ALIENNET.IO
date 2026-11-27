@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LOSTPAGE | NETVERSE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d14;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #26394d;
+}
+
+.logo {
+    color: #64b5ff;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.status {
+    color: #00ff99;
+    font-size: 12px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 65px);
+    color: #64b5ff;
+    letter-spacing: 5px;
+}
+
+.hero p {
+    color: #8995a8;
+    margin-top: 15px;
+}
+
+.search {
+    display: flex;
+    max-width: 600px;
+    margin: 30px auto;
+    border: 1px solid #64b5ff;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    background: #111a25;
+    color: white;
+    border: none;
+    outline: none;
+}
+
+.search button {
+    background: #64b5ff;
+    border: none;
+    padding: 0 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.heading {
+    color: #64b5ff;
+    margin: 20px 0;
+}
+
+.archive {
+    background: #111a25;
+    border: 1px solid #26394d;
+    padding: 22px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+
+.archive h3 {
+    color: #64b5ff;
+    margin-bottom: 12px;
+}
+
+.archive p {
+    color: #aab6c5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.archive button {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid #64b5ff;
+    color: #64b5ff;
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.archive button:hover {
+    background: #64b5ff;
+    color: #080d14;
+}
+
+#details {
+    display: none;
+    background: #101e2d;
+    border: 1px solid #64b5ff;
+    padding: 22px;
+    border-radius: 9px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+#details h3 {
+    color: #64b5ff;
+    margin-bottom: 12px;
+}
+
+.home {
+    display: block;
+    text-align: center;
+    margin: 35px;
+    color: #64b5ff;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #657185;
+    border-top: 1px solid #26394d;
+    font-size: 12px;
+}
+
+.empty {
+    color: #8995a8;
+    text-align: center;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LOSTPAGE</div>
+    <div class="status">● ARCHIVE ONLINE</div>
+</header>
+
+<section class="hero">
+
+    <h1>LOSTPAGE</h1>
+
+    <p>Explore the forgotten digital universe.</p>
+
+    <div class="search">
+        <input id="query"
+        placeholder="Search archives..."
+        onkeydown="if(event.key==='Enter') searchArchives()">
+
+        <button onclick="searchArchives()">SEARCH</button>
+    </div>
+
+</section>
+
+<div class="container">
+
+    <h3 class="heading">◈ DIGITAL ARCHIVES</h3>
+
+    <div id="archives"></div>
+
+    <div id="details"></div>
+
+</div>
+
+<a class="home" href="../">
+    ← RETURN TO NETVERSE
+</a>
+
+<footer>
+    LOSTPAGE © 2026<br><br>
+    Fictional Archive Database | Built by ARYAN
+</footer>
+
+<script>
+
+const data = [
+
+{
+id: "001",
+title: "The Forgotten Website",
+year: "2004",
+description: "An old fictional website discovered in the archive.",
+detail: "ARCHIVE 001 RECOVERED. The page contains a reference to UNKNOWN404."
+},
+
+{
+id: "002",
+title: "The Unknown Message",
+year: "2009",
+description: "A mysterious message with no recorded author.",
+detail: "MESSAGE: Someone is searching for the beginning of NETVERSE."
+},
+
+{
+id: "003",
+title: "The Missing Record",
+year: "2012",
+description: "A record containing an unusual digital reference.",
+detail: "SECRET CLUE: Search DARKWEBX for the keyword ORIGIN."
+},
+
+{
+id: "004",
+title: "The Last Connection",
+year: "2015",
+description: "A fictional page containing an old network connection.",
+detail: "RECOVERED: TALKZONE was mentioned in this archive."
+},
+
+{
+id: "005",
+title: "Project Beginning",
+year: "2020",
+description: "The earliest known record of this fictional universe.",
+detail: "FINAL MESSAGE: Every mystery has a beginning. Look for PROJECT ZERO."
+}
+
+];
+
+function render(list) {
+
+    const box = document.getElementById("archives");
+    box.innerHTML = "";
+
+    if (!list.length) {
+        box.innerHTML =
+        '<div class="empty">404 - No archive found.</div>';
+        return;
+    }
+
+    list.forEach(item => {
+
+        const card = document.createElement("div");
+        card.className = "archive";
+
+        const title = document.createElement("h3");
+        title.textContent = "📁 " + item.title;
+
+        const description = document.createElement("p");
+        description.textContent =
+            item.description + " | " + item.year;
+
+        const button = document.createElement("button");
+        button.textContent = "OPEN ARCHIVE";
+
+        button.onclick = () => openArchive(item.id);
+
+        card.append(title, description, button);
+        box.appendChild(card);
+
+    });
+
+}
+
+function searchArchives() {
+
+    const q = document
+        .getElementById("query")
+        .value.trim().toLowerCase();
+
+    const filtered = data.filter(item => {
+
+        return (
+            item.title + " " +
+            item.description + " " +
+            item.year + " " +
+            item.id + " " +
+            item.detail
+        ).toLowerCase().includes(q);
+
+    });
+
+    document.getElementById("details").style.display = "none";
+
+    render(filtered);
+
+}
+
+function openArchive(id) {
+
+    const item = data.find(x => x.id === id);
+
+    const box = document.getElementById("details");
+
+    box.style.display = "block";
+
+    box.innerHTML = "";
+
+    const title = document.createElement("h3");
+    title.textContent = "ARCHIVE #" + item.id;
+
+    const message = document.createElement("p");
+    message.textContent = item.detail;
+
+    box.append(title, message);
+
+    box.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+render(data);
+
+</script>
+
+</body>
+</html>
